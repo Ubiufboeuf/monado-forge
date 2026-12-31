@@ -1,0 +1,6 @@
+export const {
+  TURSO_DATABASE_URL,
+  TURSO_AUTH_TOKEN,
+  SERVER_STREAMS_PATH,
+  SERVER_ASSETS_PATH
+} = import.meta.env
