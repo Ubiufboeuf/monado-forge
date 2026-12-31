@@ -3,6 +3,7 @@ import { connectedToDB, connectToDB, videoInDB } from '../config/db'
 import { creatorInDB, uploadCreator } from '../lib/creators'
 import { getVideoData, uploadVideo } from '../lib/videos'
 import { kit } from '@yt-dlx/kit'
+import { downloadThumbnail } from '../lib/assets'
 
 interface Options {
   streamsPath: string | undefined
@@ -24,6 +25,8 @@ export async function addVideoFromFile (file: string, { assetsPath, streamsPath 
     console.error('No se encontró el ID del video')
     return
   }
+
+  await downloadThumbnail(id, assetsPath)
 
   if (await videoInDB(id)) {
     console.log('El video ya está en la BD')

@@ -1,6 +1,34 @@
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
+export async function downloadThumbnail (id: string, dir: string) {
+  const thumbnailDirectory = join(dir, id)
+  const thumbnailPath = join(thumbnailDirectory, 'thumbnail.webp')
+  const thumbnailExists = await Bun.file(thumbnailPath).exists()
+
+  if (thumbnailExists) {
+    console.log('Carátula ya descargada')
+    return
+  }
+
+  const res = await fetch(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)
+
+  if (!res.ok) {
+    console.warn('No se pudo descargar la carátula')
+    return
+  }
+
+  await mkdir(thumbnailDirectory, { recursive: true })
+
+  const process = Bun.spawn(['ffmpeg', '-i', 'pipe:0', thumbnailPath], { stdin: res, stdout: 'ignore', stderr: 'ignore' })
+  if (await process.exited !== 0) {
+    console.warn('No se pudo convertir la carátula')
+    return
+  }
+
+  console.log('Carátula descargada')
+}
+
 export async function downloadAvatar (id: string, channelUrl: string, assetsDirectory: string) {
   const creatorAssetsDirectory = join(assetsDirectory, 'creators', id)
   const avatarPath = join(creatorAssetsDirectory, 'avatar.webp')
