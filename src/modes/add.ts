@@ -10,8 +10,8 @@ interface Options {
   assetsPath: string | undefined
 }
 
-export async function addVideoFromFile (file: string, { assetsPath, streamsPath }: Options) {
-  if (!assetsPath || !streamsPath) {
+export async function addVideoFromFile (file: string | undefined, { assetsPath, streamsPath }: Options) {
+  if (!file || !assetsPath || !streamsPath) {
     console.error('Faltan rutas para agregar el video')
     return
   }
